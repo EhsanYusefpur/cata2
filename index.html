@@ -109,7 +109,15 @@ function addSlide(imgPath, index){
       slideWrap.innerHTML = '<div style="color:#fff;padding:20px">No slides found. Put images named 1.jpg, 2.jpg, ... into the "slides" folder.</div>';
       return;
     }
-    goTo(0);
+    slides.forEach((s) => {
+      s.style.opacity = 0;
+      s.style.zIndex = 0;
+      s.style.transform = 'rotateY(0deg)';
+    });
+    slides[0].style.opacity = 1;
+    slides[0].style.zIndex = 1;
+    current = 0;
+    updateUI();
   }
 })();
 
